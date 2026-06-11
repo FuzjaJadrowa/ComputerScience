@@ -1,7 +1,7 @@
 # https://pypi.org/project/scipy/
 from scipy.constants import convert_temperature
 
-def main():
+def program():
     print("=== PRZELICZNIK TEMPERATURY ===")
     print("Wpisz 'exit' lub 'quit', aby wyjsc z programu\n")
 
@@ -12,8 +12,7 @@ def main():
             print("Wychodzenie!")
             break
 
-        # gdy uzytkownik wpisze liczbe z przecinkiem wtedy zmienia na
-        # zrozumiala dla kodu kropke.
+        # liczba z przecinkiem na kropke
         try:
             temp_val = float(user_input.replace(',', '.'))
         except ValueError:
@@ -22,7 +21,7 @@ def main():
 
         unit = input("Podaj jednostkę temperatury (C, F, K): ").strip().upper()
 
-        # przelicznik uzywajac wartosci z scipy
+        # przelicznik
         if unit == 'C':
             f = convert_temperature(temp_val, 'C', 'F')
             k = convert_temperature(temp_val, 'C', 'K')
@@ -39,4 +38,4 @@ def main():
             print("Blad: Nieznana jednostka. Wpisz C, F lub K.\n")
 
 if __name__ == '__main__':
-    main()
+    program()
